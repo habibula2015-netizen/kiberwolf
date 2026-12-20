@@ -55,11 +55,18 @@
   h2 { font-size: 34px; margin-bottom: 14px; color: #2de2e6; }
   section:nth-child(even) h2 { color: #b388ff; }
   p { font-size: 18px; line-height: 1.6; }
-  .server {
-    margin-top: 14px; padding: 14px 18px;
-    background: rgba(0,0,0,0.25); border-radius: 10px;
-    display: flex; justify-content: space-between; align-items: center;
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+  .card {
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border: 2px solid #7c4dff;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #2de2e6;
   }
+  .card h3 { font-size: 22px; color: #2de2e6; }
+  .card .map { margin-top: 6px; color: #b9e9ee; }
+  .card .online { margin: 14px 0; font-size: 28px; font-weight: 900; color: #b388ff; }
+  .card .online small { font-size: 14px; color: #7fb7be; font-weight: 400; }
   footer { text-align: center; padding: 30px; color: #7fb7be; }
 </style>
 </head>
@@ -87,7 +94,15 @@
 <main>
   <section id="servers">
     <h2>Серверы</h2>
-    <p>Тут будет список серверов. Пока они разогреваются.</p>
+    <p>Выбирай сервер и заходи. Пока тут пример, настоящий сервер скоро появится.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>CyberWolf #1</h3>
+        <div class="map">Режим: 5 на 5 · Карта: Mirage</div>
+        <div class="online">0 / 10 <small>игроков</small></div>
+        <a class="btn" style="margin:0;padding:10px 22px;font-size:16px" href="steam://connect/ВАШ_АЙПИ:ПОРТ">Играть</a>
+      </div>
+    </div>
     <div class="server">
       <span>Сервер №1 · Мираж · 0/10</span>
       <a class="btn" style="margin:0;padding:8px 18px;font-size:15px" href="steam://connect/ВАШ_АЙПИ:ПОРТ">Зайти</a>
