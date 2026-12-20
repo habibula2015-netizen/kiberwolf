@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Киберволк</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(160deg, #1b0f3a 0%, #0f3b4a 100%);
+    color: #eafcff;
+    min-height: 100vh;
+  }
+  header {
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+  .logo {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #b388ff, #2de2e6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+  .tagline { margin-top: 18px; font-size: 22px; color: #b9e9ee; }
+  .btn {
+    display: inline-block;
+    margin: 28px 10px 0;
+    padding: 16px 34px;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #1b0f3a;
+    background: #2de2e6;
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 #7c4dff;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn.alt { background: #b388ff; box-shadow: 6px 6px 0 #2de2e6; }
+  .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #7c4dff; }
+  main { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+  section {
+    margin-top: 40px;
+    padding: 30px;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid #2de2e6;
+    border-radius: 18px;
+  }
+  section:nth-child(even) { border-color: #b388ff; }
+  h2 { font-size: 34px; margin-bottom: 14px; color: #2de2e6; }
+  section:nth-child(even) h2 { color: #b388ff; }
+  p { font-size: 18px; line-height: 1.6; }
+  .server {
+    margin-top: 14px; padding: 14px 18px;
+    background: rgba(0,0,0,0.25); border-radius: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer { text-align: center; padding: 30px; color: #7fb7be; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Киберволк</div>
+  <p class="tagline">Сервер CS2 для своих. Заходи, пока пинг низкий.</p>
+  <a class="btn" href="#servers">Играть</a>
+  <a class="btn alt" href="#donate">Поддержать</a>
+</header>
+
+<main>
+  <section id="servers">
+    <h2>Серверы</h2>
+    <p>Тут будет список серверов. Пока они разогреваются.</p>
+    <div class="server">
+      <span>Сервер №1 · Мираж · 0/10</span>
+      <a class="btn" style="margin:0;padding:8px 18px;font-size:15px" href="steam://connect/ВАШ_АЙПИ:ПОРТ">Зайти</a>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>Правила</h2>
+    <p>Уважай других игроков. Без оскорблений и спама в чате. Читеры, вам сюда не надо: мы всё равно узнаем, а вы расстроитесь. Решение администрации окончательное.</p>
+  </section>
+
+  <section id="donate">
+    <h2>Донат</h2>
+    <p>Сервера кушают деньги, как ты кушаешь чипсы во время катки. Хочешь помочь проекту, поддержи донатом. Способы оплаты добавим позже.</p>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <p>Дискорд и телеграм проекта. Ссылки добавим, когда будут готовы.</p>
+  </section>
+</main>
+
+<footer>Киберволк · сделано с душой и немного с багами</footer>
+
+</body>
+</html>
