@@ -3,131 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyberWolf</title>
+<title>CyberWolf — CS2</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    background: linear-gradient(160deg, #1b0f3a 0%, #0f3b4a 100%);
-    color: #eafcff;
-    min-height: 100vh;
-  }
-  header {
-    padding: 80px 20px 60px;
-    text-align: center;
-  }
-  .logo {
-    font-size: 72px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, #b388ff, #2de2e6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transform: rotate(-2deg);
-    display: inline-block;
-  }
-  .tagline { margin-top: 18px; font-size: 22px; color: #b9e9ee; }
-  .btn {
-    display: inline-block;
-    margin: 28px 10px 0;
-    padding: 16px 34px;
-    font-size: 18px;
-    font-weight: 800;
-    text-decoration: none;
-    color: #1b0f3a;
-    background: #2de2e6;
-    border-radius: 14px;
-    box-shadow: 6px 6px 0 #7c4dff;
-    transition: transform .15s, box-shadow .15s;
-  }
-  .btn.alt { background: #b388ff; box-shadow: 6px 6px 0 #2de2e6; }
-  .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #7c4dff; }
-  main { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
-  section {
-    margin-top: 40px;
-    padding: 30px;
-    background: rgba(255,255,255,0.06);
-    border: 2px solid #2de2e6;
-    border-radius: 18px;
-  }
-  section:nth-child(even) { border-color: #b388ff; }
-  h2 { font-size: 34px; margin-bottom: 14px; color: #2de2e6; }
-  section:nth-child(even) h2 { color: #b388ff; }
-  p { font-size: 18px; line-height: 1.6; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
-  .card {
-    padding: 20px;
-    background: rgba(0,0,0,0.3);
-    border: 2px solid #7c4dff;
-    border-radius: 16px;
-    box-shadow: 6px 6px 0 #2de2e6;
-  }
-  .card h3 { font-size: 22px; color: #2de2e6; }
-  .card .map { margin-top: 6px; color: #b9e9ee; }
-  .card .online { margin: 14px 0; font-size: 28px; font-weight: 900; color: #b388ff; }
-  .card .online small { font-size: 14px; color: #7fb7be; font-weight: 400; }
-  footer { text-align: center; padding: 30px; color: #7fb7be; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b1a;color:#e8e8f5;font-family:Arial,Helvetica,sans-serif;display:flex;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* Меню слева */
+.side{width:230px;background:#10102a;border-right:1px solid #1f1f45;padding:16px 12px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:20px;margin:4px 8px 22px}
+.logo svg{width:38px;height:38px}
+.logo .w{color:#19e3d0}
+.side a.item{display:block;padding:12px 14px;border-radius:10px;margin-bottom:6px;color:#b9b9d9;font-size:15px}
+.side a.item:hover{background:#1a1a3d;color:#fff}
+.side a.item.active{background:linear-gradient(90deg,#6a2cff55,#19e3d033);color:#fff;border-left:3px solid #19e3d0}
+.side .sep{height:1px;background:#1f1f45;margin:14px 6px}
+
+/* Основная часть */
+.main{margin-left:230px;flex:1;padding:0 24px 40px}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #1f1f45;position:sticky;top:0;background:#0b0b1a;z-index:5}
+.top .game{background:#1a1a3d;padding:10px 16px;border-radius:10px;font-weight:bold}
+.top .news{background:#19e3d0;color:#05221f;padding:10px 16px;border-radius:10px;font-weight:bold}
+.top .spacer{flex:1}
+.btn{background:linear-gradient(90deg,#7b3cff,#19e3d0);color:#fff;padding:10px 18px;border-radius:10px;font-weight:bold;border:none;cursor:pointer;font-size:14px;display:inline-block}
+.btn:hover{filter:brightness(1.15)}
+
+/* Ряд режимов */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.modes a{background:#15153a;border:1px solid #25255a;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:bold;letter-spacing:.5px;color:#cfcfee}
+.modes a:hover{border-color:#19e3d0;color:#19e3d0}
+.modes a.on{background:#7b3cff;border-color:#7b3cff;color:#fff}
+
+/* Заголовки разделов */
+h2{font-size:24px;margin:30px 0 14px}
+h2 em{color:#19e3d0;font-style:normal}
+
+/* Карточки режимов */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{height:230px;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;border:1px solid #25255a;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);border-color:#19e3d0}
+.card b{font-size:20px;letter-spacing:1px}
+.card small{color:#a9a9cc;margin-top:4px}
+.c1{background:linear-gradient(180deg,#1b1b4a,#3a1a7a)}
+.c2{background:linear-gradient(180deg,#0f2b3a,#127a83)}
+.c3{background:linear-gradient(180deg,#1b1b4a,#5a1f9a)}
+.c4{background:linear-gradient(180deg,#0f2b3a,#1a5a8a)}
+.c5{background:linear-gradient(180deg,#24124a,#19e3d055)}
+.c6{background:linear-gradient(180deg,#1b1b4a,#0f7a7a)}
+
+/* Блоки */
+.box{background:#10102a;border:1px solid #1f1f45;border-radius:14px;padding:20px;margin-bottom:14px}
+.box h3{margin-bottom:10px}
+.box p,.box li{color:#b9b9d9;line-height:1.6}
+.box ul{padding-left:20px}
+.srv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #1f1f45}
+.srv:last-child{border:none}
+.soon{color:#19e3d0;font-size:13px}
+
+@media(max-width:800px){
+ .side{position:static;width:100%;border:none}
+ body{flex-direction:column}
+ .main{margin-left:0}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <svg class="wolf" viewBox="0 0 100 100" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#b388ff"/>
-          <stop offset="1" stop-color="#2de2e6"/>
-        </linearGradient>
-      </defs>
-      <polygon points="12,8 36,30 50,26 64,30 88,8 84,52 70,80 50,94 30,80 16,52" fill="url(#g)"/>
-      <polygon points="30,52 44,58 38,66" fill="#1b0f3a"/>
-      <polygon points="70,52 56,58 62,66" fill="#1b0f3a"/>
-      <polygon points="44,76 56,76 50,86" fill="#1b0f3a"/>
-    </svg>
-  <div class="logo">CyberWolf</div>
-  <p class="tagline">Сервер CS2 для своих. Заходи, пока пинг низкий.</p>
-  <a class="btn" href="#servers">Играть</a>
-  <a class="btn alt" href="#donate">Поддержать</a>
-</header>
+<!-- МЕНЮ СЛЕВА -->
+<nav class="side">
+ <div class="logo">
+  <span>Cyber</span>
+  <svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3cff"/><stop offset="1" stop-color="#19e3d0"/></linearGradient></defs><path d="M8 10 L22 22 L42 22 L56 10 L54 36 L44 52 L32 58 L20 52 L10 36 Z" fill="url(#g)"/><circle cx="24" cy="34" r="3" fill="#0b0b1a"/><circle cx="40" cy="34" r="3" fill="#0b0b1a"/><path d="M28 46 L32 50 L36 46 Z" fill="#0b0b1a"/></svg>
+  <span class="w">Wolf</span>
+ </div>
+ <a class="item active" href="#modes">Режимы</a>
+ <a class="item" href="#servers">Серверы</a>
+ <a class="item" href="#rules">Правила</a>
+ <a class="item" href="#donate">Донат</a>
+ <div class="sep"></div>
+ <a class="item" href="#contacts">Контакты</a>
+</nav>
 
-<main>
-  <section id="servers">
-    <h2>Серверы</h2>
-    <p>Выбирай сервер и заходи. Пока тут пример, настоящий сервер скоро появится.</p>
-    <div class="cards">
-      <div class="card">
-        <h3>CyberWolf #1</h3>
-        <div class="map">Режим: 5 на 5 · Карта: Mirage</div>
-        <div class="online">0 / 10 <small>игроков</small></div>
-        <a class="btn" style="margin:0;padding:10px 22px;font-size:16px" href="steam://connect/ВАШ_АЙПИ:ПОРТ">Играть</a>
-      </div>
-    </div>
-    <div class="server">
-      <span>Сервер №1 · Мираж · 0/10</span>
-      <a class="btn" style="margin:0;padding:8px 18px;font-size:15px" href="steam://connect/ВАШ_АЙПИ:ПОРТ">Зайти</a>
-    </div>
-  </section>
+<div class="main">
 
-  <section id="rules">
-    <h2>Правила</h2>
-    <p>Уважай других игроков. Без оскорблений и спама в чате. Читеры, вам сюда не надо: мы всё равно узнаем, а вы расстроитесь. Решение администрации окончательное.</p>
-  </section>
+ <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+ <div class="top">
+  <div class="game">CS2</div>
+  <div class="news">Скоро открытие</div>
+  <div class="spacer"></div>
+  <a class="btn" href="ВСТАВЬ_ССЫЛКУ_ДИСКОРДА" target="_blank">Дискорд</a>
+ </div>
 
-  <section id="donate">
-    <h2>Донат</h2>
-    <p>Сервера кушают деньги, как ты кушаешь чипсы во время катки. Хочешь помочь проекту, поддержи донатом. Чтобы задонатить, напиши нам в дискорд, и мы всё расскажем.</p>
-    <a class="btn" href="https://discord.gg/JkSR6jPaUh" target="_blank">Написать в дискорд</a>
-  </section>
+ <!-- РЯД РЕЖИМОВ -->
+ <div class="modes">
+  <a class="on" href="#modes">ВСЕ</a>
+  <a href="#modes">DM</a>
+  <a href="#modes">RETAKE</a>
+  <a href="#modes">5X5</a>
+  <a href="#modes">2X2</a>
+  <a href="#modes">DUELS</a>
+  <a href="#modes">AWP</a>
+  <a href="#modes">SURF</a>
+  <a href="#modes">BHOP</a>
+  <a href="#modes">KNIFE</a>
+ </div>
 
-  <section id="contacts">
-    <h2>Контакты</h2>
-    <p>Залетай к нам в дискорд, там находят команду и обсуждают всё подряд.</p>
-    <a class="btn alt" href="https://discord.gg/JkSR6jPaUh" target="_blank">Дискорд</a>
-  </section>
-</main>
+ <!-- РЕЖИМЫ -->
+ <h2 id="modes">Режимы <em>CyberWolf</em></h2>
+ <div class="cards">
+  <div class="card c1"><b>5X5</b><small>скоро</small></div>
+  <div class="card c2"><b>DM</b><small>скоро</small></div>
+  <div class="card c3"><b>RETAKE</b><small>скоро</small></div>
+  <div class="card c4"><b>DUELS</b><small>скоро</small></div>
+  <div class="card c5"><b>AWP</b><small>скоро</small></div>
+  <div class="card c6"><b>KNIFE</b><small>скоро</small></div>
+ </div>
 
-<footer>CyberWolf · сделано с душой и немного с багами</footer>
+ <!-- СЕРВЕРЫ -->
+ <h2 id="servers">Серверы</h2>
+ <div class="box">
+  <div class="srv"><span>CyberWolf | 5x5 | Public</span><span class="soon">скоро открытие</span></div>
+  <div class="srv"><span>CyberWolf | DM</span><span class="soon">скоро открытие</span></div>
+ </div>
 
+ <!-- ПРАВИЛА -->
+ <h2 id="rules">Правила</h2>
+ <div class="box">
+  <ul>
+   <li>Уважай других игроков, без оскорблений и токсичности.</li>
+   <li>Читы и любые программы, дающие преимущество, запрещены.</li>
+   <li>Не мешай команде: без умышленных убийств своих и блокировки.</li>
+   <li>Реклама других проектов запрещена.</li>
+   <li>Решения администрации не обсуждаются в чате, вопросы пиши в Дискорд.</li>
+  </ul>
+ </div>
+
+ <!-- ДОНАТ -->
+ <h2 id="donate">Донат</h2>
+ <div class="box">
+  <h3>Поддержать проект</h3>
+  <p>Хочешь помочь CyberWolf и получить плюшки? Напиши нам в Дискорд, всё расскажем.</p>
+  <br>
+  <a class="btn" href="ВСТАВЬ_ССЫЛКУ_ДИСКОРДА" target="_blank">Написать в Дискорд</a>
+ </div>
+
+ <!-- КОНТАКТЫ -->
+ <h2 id="contacts">Контакты</h2>
+ <div class="box">
+  <p>Вопросы, предложения, жалобы: заходи в наш Дискорд.</p>
+  <br>
+  <a class="btn" href="ВСТАВЬ_ССЫЛКУ_ДИСКОРДА" target="_blank">Дискорд</a>
+ </div>
+
+</div>
 </body>
 </html>
