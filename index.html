@@ -26,38 +26,61 @@ a{color:inherit;text-decoration:none}
 .side .sep{height:1px;background:#1f1f45;margin:14px 6px}
 
 /* Основная часть */
-.main{margin-left:230px;flex:1;padding:0 24px 40px}
+.main{margin-left:230px;flex:1;padding:0 24px 40px;min-width:0}
 .top{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #1f1f45;position:sticky;top:0;background:#0b0b1a;z-index:5}
 .top .game{background:#1a1a3d;padding:10px 16px;border-radius:10px;font-weight:bold}
 .top .news{background:#19e3d0;color:#05221f;padding:10px 16px;border-radius:10px;font-weight:bold}
 .top .spacer{flex:1}
+.top .online{color:#b9b9d9;font-size:14px}
+.top .online b{color:#19e3d0}
 .btn{background:linear-gradient(90deg,#7b3cff,#19e3d0);color:#fff;padding:10px 18px;border-radius:10px;font-weight:bold;border:none;cursor:pointer;font-size:14px;display:inline-block}
 .btn:hover{filter:brightness(1.15)}
 
 /* Ряд режимов */
-.modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .modes a{background:#15153a;border:1px solid #25255a;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:bold;letter-spacing:.5px;color:#cfcfee}
 .modes a:hover{border-color:#19e3d0;color:#19e3d0}
 .modes a.on{background:#7b3cff;border-color:#7b3cff;color:#fff}
+.modes a.create{background:transparent;border:1px dashed #19e3d0;color:#19e3d0}
 
-/* Заголовки разделов */
-h2{font-size:24px;margin:30px 0 14px}
-h2 em{color:#19e3d0;font-style:normal}
-
-/* Карточки режимов с картинками */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.card{height:230px;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;border:1px solid #25255a;transition:.2s;cursor:pointer;background-size:cover;background-position:center}
-.card:hover{transform:translateY(-4px);border-color:#19e3d0}
+/* Большая сетка карточек */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{position:relative;height:250px;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;border:1px solid #25255a;transition:.2s;cursor:pointer;background-size:cover;background-position:center;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:#19e3d0;box-shadow:0 8px 24px #19e3d033}
 .card b{font-size:20px;letter-spacing:1px}
-.card small{color:#d0d0ee;margin-top:4px}
+.card small{color:#d0d0ee;margin-top:4px;font-size:13px}
+.card .badge{position:absolute;top:10px;left:10px;background:#0b0b1acc;border:1px solid #25255a;border-radius:8px;padding:3px 8px;font-size:12px;color:#ffd166}
+
+/* Баннеры в начале сетки */
+.banner{border:2px solid transparent;padding:18px 14px;align-items:center;justify-content:space-between}
+.banner .bt{font-size:19px;font-weight:bold;line-height:1.25}
+.banner .bt em{font-style:normal;color:#ffd166}
+.banner .bb{background:#ffd166;color:#2a1c00;padding:10px 14px;border-radius:10px;font-weight:bold;font-size:14px}
+.b-prem{background:linear-gradient(160deg,#2a0f6a,#7b3cff);border-color:#7b3cff}
+.b-skin{background:linear-gradient(160deg,#0b3a44,#19e3d0);border-color:#19e3d0}
+.b-skin .bt{color:#fff}
+
+/* Карточка Создать лобби */
+.lobby{border:2px solid #19e3d0;background:linear-gradient(180deg,#0b3a44cc,#0b0b1a)}
+.lobby .tagl{position:absolute;top:10px;left:10px;background:#19e3d0;color:#05221f;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:bold}
+
+/* Фоны карточек режимов */
 .c1{background-image:linear-gradient(180deg,#1b1b4a66,#2a0f6acc),url("5x5.webp"),linear-gradient(180deg,#1b1b4a,#3a1a7a)}
 .c2{background-image:linear-gradient(180deg,#0f2b3a66,#0b5a63cc),url("dm.webp"),linear-gradient(180deg,#0f2b3a,#127a83)}
 .c3{background-image:linear-gradient(180deg,#1b1b4a66,#4a1580cc),url("retake.webp"),linear-gradient(180deg,#1b1b4a,#5a1f9a)}
 .c4{background-image:linear-gradient(180deg,#0f2b3a66,#12456ecc),url("duels.webp"),linear-gradient(180deg,#0f2b3a,#1a5a8a)}
 .c5{background-image:linear-gradient(180deg,#24124a66,#12806fcc),url("awp.webp"),linear-gradient(180deg,#24124a,#19e3d055)}
 .c6{background-image:linear-gradient(180deg,#1b1b4a66,#0a5858cc),url("knife.webp"),linear-gradient(180deg,#1b1b4a,#0f7a7a)}
+.c7{background:linear-gradient(180deg,#1b1b4a99,#3a1a7acc)}
+.c8{background:linear-gradient(180deg,#0f2b3a99,#127a83cc)}
+.c9{background:linear-gradient(180deg,#24124a99,#5a1f9acc)}
+.c10{background:linear-gradient(180deg,#0f2b3a99,#1a5a8acc)}
+.c11{background:linear-gradient(180deg,#1b1b4a99,#0f7a7acc)}
+.c12{background:linear-gradient(180deg,#24124a99,#19e3d088)}
 
 /* Блоки */
+h2{font-size:24px;margin:34px 0 14px}
+h2 em{color:#19e3d0;font-style:normal}
 .box{background:#10102a;border:1px solid #1f1f45;border-radius:14px;padding:20px;margin-bottom:14px}
 .box h3{margin-bottom:10px}
 .box p,.box li{color:#b9b9d9;line-height:1.6}
@@ -119,32 +142,69 @@ h2 em{color:#19e3d0;font-style:normal}
   <div class="game">CS2</div>
   <div class="news">Скоро открытие</div>
   <div class="spacer"></div>
+  <div class="online">В игре: <b>0</b></div>
   <a class="btn" href="https://discord.gg/JkSR6jPaUh" target="_blank">Дискорд</a>
  </div>
 
  <!-- РЯД РЕЖИМОВ -->
  <div class="modes">
+  <a class="create" href="#modes">СОЗДАТЬ ЛОББИ +</a>
   <a class="on" href="#modes">ВСЕ</a>
   <a href="#modes">DM</a>
+  <a href="#modes">DUELS</a>
   <a href="#modes">RETAKE</a>
   <a href="#modes">5X5</a>
   <a href="#modes">2X2</a>
-  <a href="#modes">DUELS</a>
-  <a href="#modes">AWP</a>
-  <a href="#modes">SURF</a>
   <a href="#modes">BHOP</a>
+  <a href="#modes">SURF</a>
+  <a href="#modes">KZ</a>
+  <a href="#modes">PUBLIC</a>
+  <a href="#modes">AWP</a>
+  <a href="#modes">DUELS 2X2</a>
+  <a href="#modes">EXECUTE</a>
+  <a href="#modes">CLUTCH</a>
+  <a href="#modes">ARENA</a>
+  <a href="#modes">PISTOL RETAKE</a>
   <a href="#modes">KNIFE</a>
+  <a href="#modes">HIDE AND SEEK</a>
+  <a href="#modes">DEATHRUN</a>
  </div>
 
- <!-- РЕЖИМЫ -->
- <h2 id="modes">Режимы <em>KAZAKH WOLF</em></h2>
- <div class="cards">
-  <div class="card c1"><b>5X5</b><small>скоро</small></div>
-  <div class="card c2"><b>DM</b><small>скоро</small></div>
-  <div class="card c3"><b>RETAKE</b><small>скоро</small></div>
-  <div class="card c4"><b>DUELS</b><small>скоро</small></div>
-  <div class="card c5"><b>AWP</b><small>скоро</small></div>
-  <div class="card c6"><b>KNIFE</b><small>скоро</small></div>
+ <!-- БОЛЬШАЯ СЕТКА КАК У CYBERSHOKE -->
+ <div class="grid" id="modes">
+
+  <a class="card banner b-prem" href="#premium">
+   <div class="bt">Стань <em>PREMIUM</em> и играй с плюшками</div>
+   <div class="bb">Купить PREMIUM</div>
+  </a>
+
+  <a class="card banner b-skin" href="#skins">
+   <div class="bt">Получай скины за игру на серверах</div>
+   <div class="bb">Скоро</div>
+  </a>
+
+  <a class="card lobby" href="#modes">
+   <span class="tagl">Создать лобби</span>
+   <b>MATCHES</b><small>0 в игре</small>
+  </a>
+
+  <div class="card c2"><span class="badge">0/60</span><b>DM</b><small>0 в игре</small></div>
+  <div class="card c4"><span class="badge">0/60</span><b>DUELS</b><small>0 в игре</small></div>
+  <div class="card c3"><span class="badge">0/10</span><b>RETAKE</b><small>0 в игре</small></div>
+  <div class="card c1"><span class="badge">0/10</span><b>5X5</b><small>0 в игре</small></div>
+  <div class="card c7"><span class="badge">0/4</span><b>2X2</b><small>0 в игре</small></div>
+  <div class="card c8"><b>BHOP</b><small>0 в игре</small></div>
+
+  <div class="card c9"><b>SURF</b><small>0 в игре</small></div>
+  <div class="card c10"><b>KZ</b><small>0 в игре</small></div>
+  <div class="card c11"><span class="badge">0/32</span><b>PUBLIC</b><small>0 в игре</small></div>
+  <div class="card c5"><b>AWP</b><small>0 в игре</small></div>
+  <div class="card c12"><b>DUELS 2X2</b><small>0 в игре</small></div>
+  <div class="card c7"><b>EXECUTE</b><small>0 в игре</small></div>
+  <div class="card c8"><b>CLUTCH</b><small>0 в игре</small></div>
+  <div class="card c9"><b>ARENA</b><small>0 в игре</small></div>
+  <div class="card c10"><b>PISTOL RETAKE</b><small>0 в игре</small></div>
+  <div class="card c6"><b>KNIFE</b><small>0 в игре</small></div>
  </div>
 
  <!-- СЕРВЕРЫ -->
