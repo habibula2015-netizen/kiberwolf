@@ -14,9 +14,15 @@ a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:0;font-weight:bold;font-size:18px;margin:4px 4px 22px}
 .logo svg{width:42px;height:42px;flex-shrink:0;margin:0 -9px}
 .logo .w{color:#19e3d0}
-.side a.item{display:block;padding:12px 14px;border-radius:10px;margin-bottom:6px;color:#b9b9d9;font-size:15px}
+.side a.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:10px;margin-bottom:5px;color:#b9b9d9;font-size:15px}
 .side a.item:hover{background:#1a1a3d;color:#fff}
 .side a.item.active{background:linear-gradient(90deg,#6a2cff55,#19e3d033);color:#fff;border-left:3px solid #19e3d0}
+.side a.item .ic{width:22px;text-align:center;flex-shrink:0}
+.side a.item .tx{flex:1}
+.side a.item .tag{font-size:10px;font-weight:bold;padding:2px 7px;border-radius:6px;background:#19e3d0;color:#05221f;letter-spacing:.5px}
+.side a.item .tag.soon-tag{background:#25255a;color:#19e3d0}
+.side a.premium{color:#ffd166}
+.side a.premium .tx{font-weight:bold}
 .side .sep{height:1px;background:#1f1f45;margin:14px 6px}
 
 /* Основная часть */
@@ -76,12 +82,34 @@ h2 em{color:#19e3d0;font-style:normal}
   <svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3cff"/><stop offset="1" stop-color="#19e3d0"/></linearGradient></defs><path d="M8 10 L22 22 L42 22 L56 10 L54 36 L44 52 L32 58 L20 52 L10 36 Z" fill="url(#g)"/><circle cx="24" cy="34" r="3" fill="#0b0b1a"/><circle cx="40" cy="34" r="3" fill="#0b0b1a"/><path d="M28 46 L32 50 L36 46 Z" fill="#0b0b1a"/></svg>
   <span class="w">WOLF</span>
  </div>
- <a class="item active" href="#modes">Режимы</a>
- <a class="item" href="#servers">Серверы</a>
- <a class="item" href="#rules">Правила</a>
- <a class="item" href="#donate">Донат</a>
+
+ <a class="item active" href="#modes"><span class="ic">▶</span><span class="tx">Режимы</span></a>
+ <a class="item" href="#servers"><span class="ic">🖥</span><span class="tx">Серверы</span></a>
+ <a class="item" href="#matches"><span class="ic">⚔</span><span class="tx">Матчи</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#rent"><span class="ic">🛰</span><span class="tx">Аренда серверов</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#highlights"><span class="ic">🎬</span><span class="tx">Хайлайты</span><span class="tag">NEW</span></a>
+
  <div class="sep"></div>
- <a class="item" href="#contacts">Контакты</a>
+
+ <a class="item premium" href="#premium"><span class="ic">👑</span><span class="tx">PREMIUM</span></a>
+ <a class="item" href="#missions"><span class="ic">🎯</span><span class="tx">Миссии</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#pickem"><span class="ic">🏆</span><span class="tx">Pick'em</span><span class="tag soon-tag">СКОРО</span></a>
+
+ <div class="sep"></div>
+
+ <a class="item" href="#skins"><span class="ic">🔫</span><span class="tx">Выбрать скины</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#leaderboard"><span class="ic">📊</span><span class="tx">Лидерборд</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#shop"><span class="ic">🛒</span><span class="tx">Магазин</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#topup"><span class="ic">💳</span><span class="tx">Пополнить Steam</span><span class="tag soon-tag">СКОРО</span></a>
+ <a class="item" href="#extension"><span class="ic">🧩</span><span class="tx">Расширение</span><span class="tag">NEW</span></a>
+ <a class="item" href="#help"><span class="ic">❓</span><span class="tx">Помощь</span></a>
+ <a class="item" href="#services"><span class="ic">🛠</span><span class="tx">Сервисы</span><span class="tag">NEW</span></a>
+
+ <div class="sep"></div>
+
+ <a class="item" href="#rules"><span class="ic">📜</span><span class="tx">Правила</span></a>
+ <a class="item" href="#donate"><span class="ic">💜</span><span class="tx">Донат</span></a>
+ <a class="item" href="#contacts"><span class="ic">💬</span><span class="tx">Контакты</span></a>
 </nav>
 
 <div class="main">
@@ -125,6 +153,46 @@ h2 em{color:#19e3d0;font-style:normal}
   <div class="srv"><span>KAZAKH WOLF | 5x5 | Public</span><span class="soon">скоро открытие</span></div>
   <div class="srv"><span>KAZAKH WOLF | DM</span><span class="soon">скоро открытие</span></div>
  </div>
+
+ <!-- РАЗДЕЛЫ ИЗ МЕНЮ, ПОКА ЗАГЛУШКИ -->
+ <h2 id="matches">Матчи</h2>
+ <div class="box"><p>Рейтинговые матчи 5 на 5 появятся после запуска сервера.</p></div>
+
+ <h2 id="rent">Аренда серверов</h2>
+ <div class="box"><p>Свой сервер для тренировок и турниров. Скоро. Пока пиши в Дискорд.</p></div>
+
+ <h2 id="highlights">Хайлайты</h2>
+ <div class="box"><p>Лучшие моменты игроков KAZAKH WOLF. Присылай свои клипы в Дискорд.</p></div>
+
+ <h2 id="premium">PREMIUM</h2>
+ <div class="box"><p>Особый статус, приоритет входа на сервер и плюшки для своих. Подробности в Дискорде.</p></div>
+
+ <h2 id="missions">Миссии</h2>
+ <div class="box"><p>Ежедневные задания с наградами. Скоро.</p></div>
+
+ <h2 id="pickem">Pick'em</h2>
+ <div class="box"><p>Угадывай победителей турниров. Скоро.</p></div>
+
+ <h2 id="skins">Выбрать скины</h2>
+ <div class="box"><p>Выбор скинов оружия прямо на сайте. Скоро, понадобится вход через Steam.</p></div>
+
+ <h2 id="leaderboard">Лидерборд</h2>
+ <div class="box"><p>Таблица лучших игроков сервера. Появится, когда начнём собирать статистику.</p></div>
+
+ <h2 id="shop">Магазин</h2>
+ <div class="box"><p>Внутриигровые плюшки и привилегии. Скоро.</p></div>
+
+ <h2 id="topup">Пополнить Steam</h2>
+ <div class="box"><p>Пополнение кошелька Steam. Скоро.</p></div>
+
+ <h2 id="extension">Расширение</h2>
+ <div class="box"><p>Браузерное расширение для KAZAKH WOLF. Следи за новостями в Дискорде.</p></div>
+
+ <h2 id="help">Помощь</h2>
+ <div class="box"><p>Не знаешь, как зайти на сервер или что-то сломалось? Напиши в Дискорд, поможем.</p></div>
+
+ <h2 id="services">Сервисы</h2>
+ <div class="box"><p>Полезные инструменты для игроков. Скоро.</p></div>
 
  <!-- ПРАВИЛА -->
  <h2 id="rules">Правила</h2>
